@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popcorn Oracle – What Movie Should I Watch Tonight?</title>
+<meta name="description" content="Answer seven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
+<link rel="canonical" href="https://popcornoracle.useful-indeed.com/">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Popcorn Oracle – What Movie Should I Watch Tonight?">
+<meta property="og:description" content="Answer seven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
+<meta property="og:url" content="https://popcornoracle.useful-indeed.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://popcornoracle.useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<meta name="version" content="1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Monoton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a night-shift video store counter. Marquee header, quiz on a ticket stub, results as a wall of generated posters. Single dark "cinema" world by choice. */
+:root {
+  --velvet: #1a0b12;
+  --curtain: #3a1022;
+  --bulb: #ffc23d;
+  --ticket: #f7ead2;
+  --ink: #2a1218;
+  --pink: #ff5d73;
+  --muted: #c9a9b2;
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-logo: "Monoton", "Anton", sans-serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 18px, rgba(255,255,255,0) 18px 46px),
+    radial-gradient(ellipse at 50% -10%, var(--curtain), var(--velvet) 60%);
+  background-color: var(--velvet);
+  color: var(--ticket);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--bulb); outline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
+
+/* Marquee */
+.marquee {
+  margin: 28px auto 8px;
+  max-width: 760px;
+  border: 3px solid var(--bulb);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(#24101a, #170910);
+  box-shadow: 0 0 0 6px #120609, 0 0 40px rgba(255,194,61,.18);
+}
+.bulbs { display: flex; justify-content: space-between; gap: 6px; position: absolute; left: 14px; right: 14px; }
+.bulbs.top { top: 7px; } .bulbs.bot { bottom: 7px; }
+.bulbs span { width: 7px; height: 7px; border-radius: 50%; background: var(--bulb); box-shadow: 0 0 8px var(--bulb); animation: blink 1.6s infinite; }
+.bulbs span:nth-child(odd) { animation-delay: .8s; }
+@keyframes blink { 50% { opacity: .35; } }
+.logo { font-family: var(--font-logo); font-weight: 400; font-size: clamp(30px, 7vw, 58px); line-height: 1.05; margin: 8px 0 6px; color: var(--bulb); text-shadow: 0 0 18px rgba(255,194,61,.45); text-wrap: balance; }
+.tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+/* Ticket */
+.ticket {
+  max-width: 760px; margin: 28px auto 0;
+  background: var(--ticket); color: var(--ink);
+  border-radius: 10px;
+  position: relative;
+  padding: 30px 34px 30px;
+  -webkit-mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px dashed rgba(42,18,24,.3); padding-bottom: 12px; margin-bottom: 18px; }
+.stubs { display: flex; gap: 5px; }
+.stubs i { width: 18px; height: 8px; border-radius: 2px; background: rgba(42,18,24,.15); }
+.stubs i.on { background: var(--pink); }
+.clerk { font-family: var(--font-mono); font-size: 14px; color: #7a3a4a; margin: 0 0 6px; }
+.clerk b { color: var(--ink); }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 5vw, 40px); line-height: 1.08; margin: 0 0 20px; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.opt {
+  text-align: left; border: 2px solid var(--ink); background: #fff8ec; color: var(--ink);
+  border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start;
+  transition: transform .12s, background .12s, box-shadow .12s;
+}
+.opt:hover { transform: translateY(-2px); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.opt.picked { background: var(--pink); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.opt .k { grid-row: span 2; font-family: var(--font-mono); font-size: 12px; font-weight: 700; border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 6px; margin-top: 3px; }
+.opt .t { font-weight: 700; font-size: 16px; }
+.opt .s { font-size: 13.5px; opacity: .75; }
+.ticket-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; font-family: var(--font-mono); font-size: 12px; color: #7a3a4a; }
+.link-btn { background: none; border: none; color: var(--ink); text-decoration: underline; padding: 4px 0; font-family: var(--font-mono); font-size: 13px; }
+.link-btn[disabled] { opacity: .3; cursor: default; }
+
+.big-btn {
+  font-family: var(--font-display); font-size: 24px; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--pink); color: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 12px 26px;
+  box-shadow: 5px 5px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.big-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+.ghost-btn { font-family: var(--font-mono); font-size: 13px; background: transparent; color: var(--ticket); border: 1.5px solid var(--muted); border-radius: 8px; padding: 10px 14px; }
+.ghost-btn:hover { border-color: var(--bulb); color: var(--bulb); }
+
+.intro-row { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; justify-content: space-between; }
+.intro-row p { margin: 0; max-width: 46ch; }
+.rules { list-style: none; padding: 0; margin: 14px 0 22px; display: grid; gap: 6px; font-size: 15px; }
+.rules li { padding-left: 22px; position: relative; }
+.rules li::before { content: "✶"; position: absolute; left: 0; color: var(--pink); }
+
+/* Poster strip on intro */
+.now-showing { max-width: 1080px; margin: 36px auto 0; }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--bulb); margin: 0 0 10px; }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; }
+.strip figure { margin: 0; }
+.strip figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+@media (max-width: 720px) { .strip { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+canvas.poster, img.poster { object-fit: cover; }
+canvas.poster, img.poster { width: 100%; aspect-ratio: 2 / 3; display: block; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.45); background: #2a1218; }
+
+/* Results */
+.diagnosis { max-width: 760px; margin: 28px auto 0; text-align: center; }
+.diagnosis .label { color: var(--pink); }
+.diagnosis h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 6vw, 50px); line-height: 1.05; margin: 0 0 10px; color: var(--bulb); text-wrap: balance; }
+.diagnosis p { margin: 0 auto; max-width: 60ch; color: var(--muted); }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 30px; }
+.card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 14px; align-items: start; }
+.card.top { border-color: var(--bulb); background: rgba(255,194,61,.07); }
+.rank { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); margin: 0 0 2px; }
+.card.top .rank { color: var(--bulb); }
+.card h3 { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.1; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.blurb { font-size: 14.5px; margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-family: var(--font-mono); font-size: 11px; border-radius: 99px; padding: 2px 8px; background: rgba(255,93,115,.16); color: #ffb3bf; border: 1px solid rgba(255,93,115,.35); }
+.chip.warn { background: rgba(255,194,61,.12); color: #ffd98a; border-color: rgba(255,194,61,.35); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+.toast { font-family: var(--font-mono); font-size: 12px; color: var(--bulb); text-align: center; min-height: 18px; margin-top: 10px; }
+.app-foot { text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: #8a6470; margin-top: 46px; }
+
+@media (max-width: 520px) {
+  .ticket { padding: 24px 20px; }
+  .card { grid-template-columns: 96px minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+<style>
+.ui-guide{position:relative;z-index:2;max-width:1080px;margin:40px auto 0;padding:32px;background:#24101a;border:1px solid #3a1022;border-radius:18px;box-sizing:border-box;color:#f7ead2;font-family:'Work Sans',sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text;text-align:left}
+.ui-guide h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;margin:0 0 12px;color:#f7ead2;text-transform:none;letter-spacing:0}
+.ui-guide p,.ui-guide li{color:#f7ead2;opacity:.88;max-width:78ch;margin:0;font-size:15px}
+.ui-guide ol{margin:0 0 28px;padding-left:22px;display:grid;gap:6px}
+.ui-guide details{border-top:1px solid #3a1022;padding:12px 0}
+.ui-guide details:last-of-type{border-bottom:1px solid #3a1022}
+.ui-guide summary{cursor:pointer;font-weight:600;color:#f7ead2}
+.ui-guide details p{margin-top:6px}
+.ui-guide .ui-note{font-size:13px;color:#c9a9b2;opacity:1;margin-top:16px}
+.ui-foot{position:relative;z-index:2;margin:20px auto 28px;max-width:1080px;background:#24101a;color:#f7ead2;border:1px solid #3a1022;border-radius:16px;padding-left:18px;padding-right:18px}
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4427223480429053"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="marquee" aria-label="The Popcorn Oracle">
+    <div class="bulbs top" aria-hidden="true"></div>
+    <h1 class="logo">Popcorn Oracle</h1>
+    <p class="tag">Open late · No late fees · Strong opinions</p>
+    <div class="bulbs bot" aria-hidden="true"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="app-foot">Posters load from Wikipedia when you're online; if one can't be found, the Oracle draws its own. Runtimes are approximate. Popcorn not included.</footer>
+</div>
+
+<script>
+// [title, year, mins, moods, familySafe, language(''=English), ending, setting, motif, c1, c2, blurb]
+const RAW = [
+["Paddington 2",2017,103,["laugh","cry"],true,"","happy","real","sun","#e85d2a","#2b4c7e","A bear in a duffel coat reforms an entire prison with marmalade. Cinema peaked here and everyone else is still catching up."],
+["The Grand Budapest Hotel",2014,99,["laugh","think"],false,"","bitter","real","grid","#f29bb2","#6b2d5c","Murder, art theft, and a concierge with impeccable manners. Every frame looks like a cake you're not allowed to eat."],
+["Superbad",2007,113,["laugh"],false,"","happy","real","stripes","#f6c90e","#3a3a8c","Two best friends, one party, zero good decisions. Watch with friends you'd also make bad decisions with."],
+["Hunt for the Wilderpeople",2016,101,["laugh","cry"],true,"","happy","real","mountains","#f08a24","#1f4d3a","A foster kid and a grumpy uncle go feral in the New Zealand bush. Comes with haiku, a manhunt, and a dog named Tupac."],
+["What We Do in the Shadows",2014,86,["laugh","scream"],false,"","happy","dark","rings","#b5172f","#140c1c","Vampire flatmates argue about whose turn it is to do the dishes. Five hundred years old and still bad at chores."],
+["Knives Out",2019,130,["think","laugh"],true,"","happy","real","split","#c7923e","#2d1b14","A rich family, a dead patriarch, and a detective with a Southern drawl and a donut theory. Sweater sales spiked for a reason."],
+["Palm Springs",2020,90,["laugh","swoon"],false,"","happy","beyond","sun","#ff8fab","#1d7a8c","A wedding guest stuck in a time loop. Groundhog Day, but with pool floaties and a healthy dose of existential dread."],
+["Hot Fuzz",2007,121,["laugh","thrill"],false,"","happy","real","stripes","#1f3a93","#e84a3a","A too-good London cop gets exiled to the nicest village in England. The nicest village in England is hiding something."],
+["Kung Fu Hustle",2004,99,["laugh","thrill"],false,"Cantonese","happy","beyond","rings","#d6402b","#f7d046","Landladies with sonic roars and a small-time crook who might be destined for more. A cartoon that learned kung fu."],
+["Coco",2017,105,["cry","laugh"],true,"","happy","beyond","sun","#f29e1f","#5b1e6e","A boy, a guitar, and the Land of the Dead. Bring tissues for the adults. The kids will be fine."],
+["Up",2009,96,["cry","laugh"],true,"","happy","beyond","rings","#4fb3e8","#f2c14e","The first ten minutes will flatten you. The remaining eighty-six are an apology made of balloons."],
+["Past Lives",2023,106,["swoon","cry"],false,"Korean","bitter","real","split","#e9b4a0","#28324a","Two childhood sweethearts, 24 years, one bar in New York. Very bad for anyone who still checks their ex's Instagram."],
+["Aftersun",2022,101,["cry"],false,"","devastate","real","sun","#5fc0c7","#f2a65a","A holiday in Turkey, a camcorder, and a dad. You'll feel fine until the last scene, then you won't for three to five business days."],
+["Grave of the Fireflies",1988,89,["cry"],false,"Japanese","devastate","real","stars","#e66b2f","#16213b","Two siblings in wartime Japan. Proof that animation isn't just for kids. Watch it once. Recover for a week."],
+["The Shawshank Redemption",1994,142,["cry","think"],false,"","happy","dark","grid","#7f8fa6","#1d2733","Two decades in prison, one rock hammer, and arguably the most satisfying ending ever filmed."],
+["Manchester by the Sea",2016,137,["cry"],false,"","devastate","real","mountains","#9fb7c9","#24313d","A janitor goes home to bury his brother and digs up everything else. Grief, Boston accents, and no easy hugs."],
+["Train to Busan",2016,118,["scream","thrill","cry"],false,"Korean","devastate","dark","stripes","#c0392b","#1b1b1f","Zombies on a high-speed train. You'll come for the action and leave sobbing about a dad."],
+["Get Out",2017,104,["scream","think"],false,"","bitter","dark","rings","#1c1c1c","#d8c3a5","Meeting your girlfriend's parents is scary. This is scarier. Avoid anyone stirring a teacup too slowly."],
+["Hereditary",2018,127,["scream"],false,"","devastate","dark","split","#3b2a20","#b23a2a","Family grief turns into something much, much worse. Do not watch this on a first date. Do not watch this with your mother."],
+["The Shining",1980,146,["scream","think"],false,"","devastate","dark","grid","#a3242b","#e9a03b","A writer, an empty hotel, and a very long winter. The carpet alone will haunt you."],
+["A Quiet Place",2018,90,["scream","thrill"],true,"","bitter","dark","stars","#5b6b4e","#151815","Monsters hunt by sound. You will become extremely aware of how loudly you chew popcorn."],
+["Talk to Me",2023,95,["scream"],false,"","devastate","dark","rings","#e14b8a","#1a0f24","Teens get a thrill from being possessed via a creepy ceramic hand. Peer pressure has never been this literal."],
+["The Thing",1982,109,["scream","think"],false,"","devastate","dark","mountains","#cfe3ef","#0f2a3f","An Antarctic research base, a shape-shifter, and nobody trusts anybody. A masterclass in paranoia and slime."],
+["Barbarian",2022,102,["scream","laugh"],false,"","bitter","dark","split","#d9c5a0","#2a1a12","A double-booked rental house. Read the reviews next time. Go in knowing absolutely nothing else."],
+["Inception",2010,148,["think","thrill"],true,"","confuse","beyond","grid","#b8a07a","#1c2a3a","A heist inside a dream inside a dream. You will argue about a spinning top for the rest of your life."],
+["Arrival",2016,116,["think","cry"],true,"","bitter","beyond","rings","#c9d1cc","#3c4a52","A linguist tries to talk to aliens. The real plot twist is grammar, and it will wreck you."],
+["Parasite",2019,132,["think","thrill","laugh"],false,"Korean","devastate","real","split","#7a8c5a","#1d1f1a","A broke family cons its way into a rich family's house. Then the movie changes genres twice. Basements will never feel safe again."],
+["Everything Everywhere All at Once",2022,139,["laugh","cry","think","thrill"],false,"","happy","beyond","rings","#f25f9c","#2b2d82","A laundromat owner, a tax audit, and the entire multiverse. Hot dog fingers. Googly eyes. You'll cry anyway."],
+["Primer",2004,77,["think"],true,"","confuse","real","grid","#d0d0c0","#25302a","Two engineers accidentally build a time machine in a garage. Made for about $7,000. Requires a flowchart and two rewatches."],
+["Memento",2000,113,["think","thrill"],false,"","confuse","dark","split","#a7b8c2","#1e1e24","A man with no short-term memory hunts a killer, told backwards. Take notes. Ironically."],
+["Eternal Sunshine of the Spotless Mind",2004,108,["swoon","think","cry"],false,"","bitter","beyond","sun","#ff9e7a","#2a4d7a","A couple erases each other from memory. Required viewing after a breakup, or as preventive medicine."],
+["2001: A Space Odyssey",1968,149,["think"],true,"","confuse","beyond","stars","#f4f1e8","#0b0b10","Apes, a monolith, and a very polite computer with opinions. Slow, hypnotic, and still smarter than most things made since."],
+["Spirited Away",2001,125,["think","cry","laugh"],true,"Japanese","happy","beyond","stars","#d9483b","#1f4e6b","A girl gets trapped working in a bathhouse for spirits after her parents turn into pigs. A cautionary tale about free buffets."],
+["Mad Max: Fury Road",2015,120,["thrill"],false,"","happy","beyond","sun","#f28c28","#3a1d0f","A two-hour car chase across a desert, with a flamethrower guitar. Logic optional. Adrenaline mandatory."],
+["Die Hard",1988,132,["thrill","laugh"],false,"","happy","dark","grid","#e8b23a","#1a1a2e","A barefoot cop versus terrorists in a skyscraper. Yes, it's a Christmas movie. We will not be taking questions."],
+["John Wick",2014,101,["thrill"],false,"","bitter","dark","stripes","#3f4a5a","#0d0d12","They killed his dog. Big mistake. Around eighty people find this out the hard way."],
+["Top Gun: Maverick",2022,131,["thrill","cry"],true,"","happy","real","sun","#f2a541","#28466b","Fighter jets, aviators, and a man who refuses to age. Your dad will cry. You might too."],
+["Oldboy",2003,120,["thrill","think"],false,"Korean","devastate","dark","split","#6a8f4e","#140f12","Locked up for 15 years with no explanation, then released. The hallway fight is famous. The ending is infamous."],
+["Heat",1995,170,["thrill","think"],false,"","devastate","dark","grid","#5b84b1","#11161f","A cop and a thief, both obsessed, both very good at their jobs. Three hours, one diner scene, one legendary shootout."],
+["Spider-Man: Into the Spider-Verse",2018,117,["thrill","laugh","cry"],true,"","happy","beyond","rings","#e8304a","#2a1a5e","A Brooklyn teenager becomes Spider-Man, then meets five more. It looks like a comic book came alive and had a growth spurt."],
+["The Raid",2011,101,["thrill"],false,"Indonesian","happy","dark","stripes","#9b1c1c","#1a1a1a","One SWAT team, one apartment block, thirty floors of bad guys. The plot is light. The punching is not."],
+["Before Sunrise",1995,101,["swoon","think"],false,"","bitter","real","sun","#f6b26b","#3d5a80","Two strangers get off a train in Vienna and talk all night. That's the whole movie. It's perfect."],
+["When Harry Met Sally...",1989,95,["swoon","laugh"],false,"","happy","real","split","#d97a4a","#3b2f2a","Can men and women just be friends? Twelve years of arguing suggests: probably not. Peak autumn sweater energy."],
+["In the Mood for Love",2000,98,["swoon","cry"],false,"Cantonese","bitter","real","stripes","#b3202c","#1a2a24","Two neighbors suspect their spouses are cheating. Gorgeous dresses, slow-motion noodle runs, and an ocean of longing."],
+["La La Land",2016,128,["swoon","cry"],true,"","bitter","real","stars","#6b4fbb","#f2b134","Jazz guy meets actress in L.A. Tap dancing, a waltz among the stars, and an ending that starts fights."],
+["Crazy Rich Asians",2018,120,["swoon","laugh"],true,"","happy","real","sun","#e3b04b","#0f5a5a","Meeting your boyfriend's family, if his family basically owned Singapore. Mahjong as psychological warfare."],
+["About Time",2013,123,["swoon","cry"],false,"","happy","beyond","sun","#f2c6a0","#7a3b4b","A guy can time travel and mostly uses it to fix awkward dates. Secretly a movie about dads. Bring tissues."],
+["Pride & Prejudice",2005,129,["swoon"],true,"","happy","real","mountains","#c9d6a3","#3d4f3a","Misunderstandings, ballrooms, and one very misty walk across a field at dawn. You know the hand flex. Everyone knows the hand flex."],
+["Kita Kita",2017,83,["swoon","cry","laugh"],false,"Filipino","bitter","real","stars","#f4f6fb","#c2435a","A blind tour guide in Sapporo and the loud Filipino guy who won't leave her alone. Kilig first, then the second half hits like a truck."],
+["That Thing Called Tadhana",2014,110,["swoon","laugh","cry"],false,"Filipino","bitter","real","mountains","#f3b562","#3f5e5a","Two heartbroken strangers, an overweight luggage problem, and a road trip to Sagada. Hugot: the movie."],
+["Heneral Luna",2015,118,["thrill","think"],false,"Filipino","devastate","real","stripes","#c8102e","#1c2f5a","A general with a legendary temper fights the Americans and his own cabinet. History class, if history class swore a lot."],
+["Interstellar",2014,169,["think","cry","thrill"],true,"","bitter","beyond","stars","#d8c9a3","#0e1420","Farmers, black holes, and a bookshelf. One hour on that planet is seven years on Earth. Three hours of this movie feel like twenty minutes."],
+["Dune: Part One",2021,155,["thrill","think"],true,"","bitter","beyond","mountains","#e0a458","#3a2412","Sand, spice, giant worms, and very serious cheekbones. It ends mid-story, so clear your schedule for Part Two."],
+["The Lord of the Rings: The Fellowship of the Ring",2001,178,["thrill","cry"],true,"","bitter","beyond","mountains","#c5a35a","#263b2c","Nine walkers, one ring, an extremely long hike. Extended edition only if you've made peace with losing your weekend."],
+["Ratatouille",2007,111,["laugh","cry"],true,"","happy","real","rings","#e85a4f","#2f4858","A rat wants to be a chef in Paris. One bite of soup will send a food critic, and you, straight back to childhood."],
+["The Princess Bride",1987,98,["laugh","swoon","thrill"],true,"","happy","beyond","mountains","#e7c27d","#5a2a4a","Pirates, giants, swordfights, true love, and a grandpa reading only the good parts. Endlessly quotable."],
+["Back to the Future",1985,116,["laugh","thrill"],true,"","happy","real","grid","#ff7b29","#1a2a6c","A teen time-travels in a DeLorean and has to get his own parents together. Accidentally very weird. Still perfect."],
+["Jaws",1975,124,["scream","thrill"],true,"","happy","real","stripes","#2a6f97","#0b1d2e","A beach town, a shark, and three men on a boat that's too small. Still the reason you hesitate at the deep end."],
+["Alien",1979,117,["scream","thrill"],false,"","bitter","beyond","stars","#9aa8a0","#0a0d0c","Seven crew, one cat, and a stowaway with terrible manners. The cat is fine. Don't worry about the cat."],
+["Amélie",2001,122,["swoon","laugh"],false,"French","happy","real","split","#d4382c","#2c5e3a","A shy Parisian waitress secretly meddles in everyone's lives for good. Crème brûlée, garden gnomes, and pure whimsy."],
+["The Social Network",2010,120,["think"],true,"","bitter","real","grid","#3b5998","#0f1520","A hoodie-wearing genius builds Facebook and loses every friend he has. Dialogue delivered at 1.5x speed."],
+["Whiplash",2014,106,["thrill","think"],false,"","bitter","real","stripes","#e6a23c","#120c08","A drummer and a teacher from hell. More stressful than most horror movies, and the drums are the jump scares."]
+];
+const MOVIES = RAW.map(r => ({ title:r[0], year:r[1], mins:r[2], moods:r[3], kid:r[4], lang:r[5], ending:r[6], setting:r[7], motif:r[8], c1:r[9], c2:r[10], blurb:r[11] }));
+
+const QUESTIONS = [
+  { id:"mood", clerk:"Welcome in. Don't touch the Criterion shelf.", q:"Be honest. What do you want this movie to do to you?", opts:[
+    ["laugh","Make me laugh","Until something comes out of my nose"],
+    ["cry","Make me ugly cry","I've been holding it in since Tuesday"],
+    ["scream","Scare me","I'll pretend I'm not scared"],
+    ["think","Melt my brain a little","I want to sit in silence afterward"],
+    ["thrill","Get my heart rate up","Explosions, chases, cardio by proxy"],
+    ["swoon","Make me believe in love","Kilig, but make it cinema"] ]},
+  { id:"crowd", clerk:"Important question. Who's hogging the blanket?", q:"Who's on the couch tonight?", opts:[
+    ["solo","Just me","Me, my snacks, my questionable posture"],
+    ["date","A date","No pressure. Okay, some pressure."],
+    ["friends","The barkada","Loud commentary is part of the experience"],
+    ["family","Family","Including at least one tita who asks questions"] ]},
+  { id:"time", clerk:"I respect your time. The movie might not.", q:"How long can you commit?", opts:[
+    ["short","Under 100 minutes","I have work tomorrow and a skincare routine"],
+    ["mid","About two hours","Standard issue"],
+    ["long","Three hours, easy","Nowhere to be, no one to answer to"] ]},
+  { id:"subs", clerk:"Quick check on your reading situation.", q:"How do you feel about subtitles?", opts:[
+    ["yes","Bring them on","The one-inch barrier is nothing to me"],
+    ["either","Don't mind either way","If it's good, I'll read"],
+    ["no","English only, please","I'll be half on my phone, let's be real"] ]},
+  { id:"era", clerk:"Some people only watch things with a 4K remaster. No judgment. Some judgment.", q:"Pick an era.", opts:[
+    ["classic","Old school","Before 1990. Film grain and big hair."],
+    ["mid","The '90s and 2000s","Peak DVD-bonus-features era"],
+    ["new","The last 15 years","Fresh off the streaming shelf"],
+    ["any","If it's good, it's good","I contain multitudes"] ]},
+  { id:"ending", clerk:"Now the big one. Choose carefully.", q:"How should it end?", opts:[
+    ["happy","Happy","I've been through enough this week"],
+    ["bitter","Bittersweet","Hurt me a little, but gently"],
+    ["devastate","Absolutely wreck me","I'm emotionally prepared. Mostly."],
+    ["confuse","Confusingly","I want to argue about it online"] ]},
+  { id:"setting", clerk:"Last one. Then I go into the back room and consult the spirits.", q:"Where should it take you?", opts:[
+    ["beyond","Somewhere that doesn't exist","Space, dreams, other worlds"],
+    ["real","Somewhere real-ish","People, places, feelings"],
+    ["dark","Somewhere dark and dangerous","Bad neighborhoods, worse decisions"],
+    ["any","Anywhere, just drive","I'm a passenger here"] ]}
+];
+
+const MOOD_NAMES = { laugh:"Giggle Goblin", cry:"Professional Crier", scream:"Pillow Hider", think:"Galaxy Brain", thrill:"Adrenaline Gremlin", swoon:"Hopeless Romantic" };
+const ENDING_NAMES = { happy:"with a soft heart", bitter:"who likes it bittersweet", devastate:"who chooses violence", confuse:"who wants homework" };
+const CROWD_TEXT = { solo:"alone", date:"on a date", friends:"with the barkada", family:"with the whole family" };
+const TIME_TEXT = { short:"in under 100 minutes", mid:"in about two hours", long:"for as long as it takes" };
+const ENDING_TEXT = { happy:"ending happy", bitter:"ending bittersweet", devastate:"ending in ruins", confuse:"ending in a group-chat argument" };
+const MOOD_VERB = { laugh:"laugh", cry:"cry", scream:"scream", think:"think", thrill:"sweat", swoon:"swoon" };
+
+let state = { step:-1, answers:{}, ranked:[], shown:0 };
+const app = document.getElementById("app");
+
+function el(tag, attrs={}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
+  return n;
+}
+
+// Bulbs in marquee
+document.querySelectorAll(".bulbs").forEach(b => { for (let i=0;i<22;i++) b.append(el("span")); });
+
+// ---------- Poster generator ----------
+function hash(s){ let h=2166136261; for (const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0; }
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed>>>15, 1|seed); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
+function hexA(hex, a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+
+function drawPoster(canvas, m) {
+  const W=300, H=450, dpr=Math.min(window.devicePixelRatio||1, 2);
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  const x=canvas.getContext("2d"); x.scale(dpr,dpr);
+  const r=rng(hash(m.title));
+  const bg=x.createLinearGradient(0,0,0,H); bg.addColorStop(0,m.c2); bg.addColorStop(1,"#0c0608");
+  x.fillStyle=bg; x.fillRect(0,0,W,H);
+
+  x.save();
+  const cx=W*(0.35+r()*0.3), cy=H*(0.3+r()*0.12);
+  switch(m.motif){
+    case "sun": {
+      const R=W*0.34; const g=x.createLinearGradient(0,cy-R,0,cy+R); g.addColorStop(0,m.c1); g.addColorStop(1,hexA(m.c1,.55));
+      x.fillStyle=g; x.beginPath(); x.arc(W/2,cy,R,0,Math.PI*2); x.fill();
+      x.fillStyle=m.c2; for(let i=0;i<7;i++){ const y=cy+R*0.1+i*i*2.6+i*6; x.fillRect(0,y,W,2+i*1.4); }
+      break; }
+    case "rings": {
+      x.strokeStyle=m.c1; for(let i=1;i<=12;i++){ x.globalAlpha=1-i*0.07; x.lineWidth=2+r()*5; x.beginPath(); x.arc(cx,cy,i*16,0,Math.PI*2); x.stroke(); }
+      x.globalAlpha=1; x.fillStyle=m.c1; x.beginPath(); x.arc(cx,cy,9,0,Math.PI*2); x.fill(); break; }
+    case "stars": {
+      x.fillStyle="#fff"; for(let i=0;i<140;i++){ x.globalAlpha=r()*0.8; const s=r()*1.6+.3; x.fillRect(r()*W,r()*H*0.75,s,s); }
+      x.globalAlpha=1; const R=40+r()*40; const g=x.createRadialGradient(cx-R*.4,cy-R*.4,R*.1,cx,cy,R); g.addColorStop(0,"#fff"); g.addColorStop(.25,m.c1); g.addColorStop(1,hexA(m.c1,.15));
+      x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.fill();
+      x.strokeStyle=hexA(m.c1,.7); x.lineWidth=2; x.beginPath(); x.ellipse(cx,cy,R*1.7,R*.35,-.35,0,Math.PI*2); x.stroke(); break; }
+    case "grid": {
+      const hz=H*0.42; x.strokeStyle=m.c1; x.lineWidth=1.3;
+      for(let i=-12;i<=12;i++){ x.globalAlpha=.75; x.beginPath(); x.moveTo(W/2,hz); x.lineTo(W/2+i*50,H); x.stroke(); }
+      for(let i=1;i<14;i++){ const y=hz+Math.pow(i/14,2.2)*(H-hz); x.globalAlpha=.3+i*.04; x.beginPath(); x.moveTo(0,y); x.lineTo(W,y); x.stroke(); }
+      x.globalAlpha=1; x.fillStyle=m.c1; x.fillRect(W/2-34,hz-110,68,110); x.fillStyle=m.c2; for(let i=0;i<6;i++) for(let j=0;j<3;j++) if(r()>.4) x.fillRect(W/2-26+j*20,hz-100+i*16,10,8);
+      break; }
+    case "mountains": {
+      for(let L=0;L<4;L++){ x.fillStyle=L===0?hexA(m.c1,.95):hexA(m.c1,.75-L*.17); const base=H*(0.38+L*0.09);
+        x.beginPath(); x.moveTo(0,H); let px=0; x.lineTo(0,base);
+        while(px<W){ px+=30+r()*60; x.lineTo(px-20,base-40-r()*90+L*20); x.lineTo(px,base-r()*20); }
+        x.lineTo(W,H); x.closePath(); x.fill(); }
+      x.fillStyle="#fff"; x.globalAlpha=.85; x.beginPath(); x.arc(W*.78,H*.14,16,0,Math.PI*2); x.fill(); break; }
+    case "split": {
+      x.fillStyle=m.c1; x.beginPath(); x.moveTo(0,H*.15+r()*60); x.lineTo(W,H*.05); x.lineTo(W,H*.62); x.lineTo(0,H*.72); x.closePath(); x.fill();
+      x.fillStyle=m.c2; x.beginPath(); x.arc(cx,cy+30,34+r()*20,0,Math.PI*2); x.fill();
+      x.strokeStyle=m.c2; x.lineWidth=3; x.beginPath(); x.moveTo(0,H*.47); x.lineTo(W,H*.35); x.stroke(); break; }
+    case "stripes": {
+      x.translate(W/2,H*.36); x.rotate(-0.5+r()*0.25);
+      for(let i=-8;i<8;i++){ x.fillStyle=i%2?m.c1:hexA(m.c1,.25); x.fillRect(-400,i*22,800,12); }
+      x.setTransform(dpr,0,0,dpr,0,0); break; }
+  }
+  x.restore();
+
+  // grain
+  x.globalAlpha=.07; for(let i=0;i<1800;i++){ x.fillStyle=r()>.5?"#fff":"#000"; x.fillRect(r()*W,r()*H,1,1); } x.globalAlpha=1;
+
+  // fade for title
+  const fade=x.createLinearGradient(0,H*.5,0,H); fade.addColorStop(0,"rgba(12,6,8,0)"); fade.addColorStop(.45,"rgba(12,6,8,.85)"); fade.addColorStop(1,"rgba(12,6,8,1)");
+  x.fillStyle=fade; x.fillRect(0,H*.5,W,H*.5);
+
+  // top line
+  x.fillStyle="rgba(255,255,255,.8)"; x.font="700 10px 'Space Mono', monospace"; x.textBaseline="top";
+  x.fillText(String(m.year), 14, 14); const tr=m.lang? m.lang.toUpperCase() : "FEATURE"; x.fillText(tr, W-14-x.measureText(tr).width, 14);
+
+  // title
+  const words=m.title.toUpperCase().split(" "); let size=58, lines;
+  const maxW=W-28;
+  while(size>18){ x.font=`${size}px Anton, Impact, sans-serif`; lines=[]; let cur="";
+    for(const w of words){ const t=cur?cur+" "+w:w; if(x.measureText(t).width>maxW && cur){ lines.push(cur); cur=w; } else cur=t; }
+    lines.push(cur); if(lines.length<=4 && lines.every(l=>x.measureText(l).width<=maxW)) break; size-=3; }
+  const lh=size*1.0; let y=H-34-lines.length*lh;
+  x.textBaseline="top"; x.fillStyle="#fff";
+  lines.forEach((l,i)=>{ x.fillStyle=i===lines.length-1?m.c1:"#fff"; x.fillText(l,14,y+i*lh); });
+  x.font="400 8px 'Space Mono', monospace"; x.fillStyle="rgba(255,255,255,.55)";
+  x.fillText(`A POPCORN ORACLE SELECTION · ${m.mins} MIN · NO REFUNDS`,14,H-20);
+}
+const POSTER_CACHE = {};
+function findPoster(m) {
+  if (POSTER_CACHE[m.title]) return POSTER_CACHE[m.title];
+  const q = encodeURIComponent(`${m.title} ${m.year} film`);
+  const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${q}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any`;
+  POSTER_CACHE[m.title] = fetch(url).then(r=>r.json()).then(d=>{
+    const pages = d && d.query && d.query.pages; if(!pages) return null;
+    const pg = Object.values(pages)[0]; return pg && pg.thumbnail ? pg.thumbnail.source : null;
+  }).catch(()=>null);
+  return POSTER_CACHE[m.title];
+}
+function poster(m) {
+  const c=el("canvas",{class:"poster", role:"img", "aria-label":`Generated poster for ${m.title}`});
+  document.fonts.ready.then(()=>drawPoster(c,m));
+  findPoster(m).then(src=>{
+    if(!src) return;
+    const img=new Image(); img.className="poster"; img.alt=`Poster for ${m.title}`;
+    img.onload=()=>{ if(c.isConnected) c.replaceWith(img); };
+    img.src=src;
+  });
+  return c;
+}
+
+// ---------- Scoring ----------
+function score(m, a) {
+  let s=0; const why=[];
+  const mi=m.moods.indexOf(a.mood);
+  if(mi===0){ s+=7; why.push(`Will make you ${MOOD_VERB[a.mood]}`); } else if(mi>0){ s+=4; why.push(`Some ${MOOD_VERB[a.mood]}ing involved`); } else s-=3;
+
+  if(a.crowd==="family"){ if(!m.kid) s-=10; else { s+=2; why.push("Tita-approved"); } }
+  if(a.crowd==="date"){ if(m.moods.includes("swoon")||m.moods.includes("laugh")){ s+=2; why.push("Date-safe"); } if(m.ending==="devastate" && m.moods[0]==="scream") s-=2; }
+  if(a.crowd==="friends"){ if(["laugh","thrill","scream"].some(t=>m.moods.includes(t))){ s+=2; why.push("Great with a crowd"); } }
+  if(a.crowd==="solo"){ if(["think","cry"].some(t=>m.moods.includes(t))){ s+=2; why.push("Best watched alone"); } }
+
+  if(a.time==="short"){ if(m.mins<=105){ s+=3; why.push(`Only ${m.mins} min`); } else if(m.mins>135) s-=5; }
+  if(a.time==="mid"){ if(m.mins>=95 && m.mins<=140) s+=2; else if(m.mins>150) s-=3; }
+  if(a.time==="long"){ if(m.mins>=130){ s+=3; why.push(`A hefty ${m.mins} min`); } else if(m.mins<100) s-=1; }
+
+  if(m.lang){ if(a.subs==="no") s-=25; else if(a.subs==="yes"){ s+=2; why.push(`In ${m.lang}`); } }
+
+  const era = m.year<1990?"classic": m.year<2010?"mid":"new";
+  if(a.era!=="any"){ if(era===a.era){ s+=3; why.push(era==="classic"?"Certified vintage":era==="mid"?"Y2K-era gem":"Fresh-ish"); } else s-=1; }
+
+  if(m.ending===a.ending){ s+=4; why.push({happy:"Happy ending",bitter:"Bittersweet finish",devastate:"Emotional damage",confuse:"Argue-online ending"}[a.ending]); }
+  else if((a.ending==="bitter"&&m.ending==="devastate")||(a.ending==="devastate"&&m.ending==="bitter")) s+=1;
+
+  if(a.setting!=="any" && m.setting===a.setting) s+=2;
+  s += Math.random()*0.6;
+  return { m, s, why };
+}
+
+// ---------- Screens ----------
+function renderIntro() {
+  state = { step:-1, answers:{}, ranked:[], shown:0 };
+  app.innerHTML="";
+  const t = el("section",{class:"ticket","aria-labelledby":"introq"},
+    el("div",{class:"ticket-head"}, el("span",{},"Admit one"), el("span",{},"Row Z · Seat Couch")),
+    el("p",{class:"clerk"}, el("b",{},"Night-shift clerk: "), "Oh good, another person who's been scrolling for 45 minutes."),
+    el("h2",{class:"q",id:"introq"},"Tell me how you're feeling. I'll tell you what to watch."),
+    el("ul",{class:"rules"},
+      el("li",{},"Seven quick questions, no wrong answers (some answers are a little wrong)."),
+      el("li",{},"You get six picks from a shelf of 62 films, with reasons."),
+      el("li",{},"Don't like them? Ask for more. I have no feelings. I work nights.")),
+    el("div",{class:"intro-row"},
+      el("button",{class:"big-btn",id:"start",onclick:()=>{ state.step=0; renderQ(); }},"Start the interrogation"),
+      el("p",{style:"font-size:14px;color:#7a3a4a;font-family:var(--font-mono)"},"Tip: number keys work too."))
+  );
+  const picks=[...MOVIES].sort(()=>Math.random()-.5).slice(0,6);
+  const strip=el("section",{class:"now-showing"},
+    el("p",{class:"label"},"Now showing on the back wall"),
+    el("div",{class:"strip"}, picks.map(m=>el("figure",{}, poster(m), el("figcaption",{}, m.title))))
+  );
+  app.append(t, strip);
+}
+
+function renderQ() {
+  const i=state.step, Q=QUESTIONS[i];
+  app.innerHTML="";
+  const stubs=el("div",{class:"stubs","aria-hidden":"true"}, QUESTIONS.map((_,k)=>el("i",{class:k<=i?"on":""})));
+  const opts=el("div",{class:"opts",role:"group","aria-labelledby":"qh"},
+    Q.opts.map(([val,t,s],k)=>el("button",{class:"opt"+(state.answers[Q.id]===val?" picked":""), id:`opt-${Q.id}-${val}`, onclick:()=>pick(Q.id,val)},
+      el("span",{class:"k"},String(k+1)), el("span",{class:"t"},t), el("span",{class:"s"},s))));
+  app.append(el("section",{class:"ticket"},
+    el("div",{class:"ticket-head"}, el("span",{},`Question ${i+1} of ${QUESTIONS.length}`), stubs),
+    el("p",{class:"clerk"}, el("b",{},"Clerk: "), Q.clerk),
+    el("h2",{class:"q",id:"qh"},Q.q),
+    opts,
+    el("div",{class:"ticket-foot"},
+      el("button",{class:"link-btn",onclick:()=>{ state.step=i-1; i===0?renderIntro():renderQ(); }},"← Back"),
+      el("button",{class:"link-btn",onclick:renderIntro},"Start over"))
+  ));
+  app.querySelector(".opt").focus({preventScroll:true});
+}
+
+function pick(id,val){
+  state.answers[id]=val;
+  const btn=document.getElementById(`opt-${id}-${val}`); if(btn) btn.classList.add("picked");
+  setTimeout(()=>{ if(state.step<QUESTIONS.length-1){ state.step++; renderQ(); } else renderResults(); }, 220);
+}
+
+function renderResults(){
+  const a=state.answers;
+  state.ranked = MOVIES.map(m=>score(m,a)).sort((p,q)=>q.s-p.s);
+  state.shown = 0;
+  state.step = QUESTIONS.length;
+  app.innerHTML="";
+  const name = `${MOOD_NAMES[a.mood]} ${ENDING_NAMES[a.ending]}`;
+  app.append(el("section",{class:"diagnosis"},
+    el("p",{class:"label"},"The Oracle has reviewed your file"),
+    el("h2",{},`Diagnosis: ${name}`),
+    el("p",{},`You want to ${MOOD_VERB[a.mood]} ${CROWD_TEXT[a.crowd]}, ${TIME_TEXT[a.time]}, ${ENDING_TEXT[a.ending]}. ${a.subs==="no"?"Subtitles have been confiscated. ":""}Here's your prescription.`)
+  ));
+  app.append(el("div",{class:"results",id:"results"}));
+  app.append(el("div",{class:"actions"},
+    el("button",{class:"big-btn",onclick:moreResults},"Six more, please"),
+    el("button",{class:"ghost-btn",onclick:copyList},"Copy my list"),
+    el("button",{class:"ghost-btn",onclick:()=>{ state.step=0; renderQ(); }},"Change my answers"),
+    el("button",{class:"ghost-btn",onclick:renderIntro},"Start over")));
+  app.append(el("p",{class:"toast",id:"toast","aria-live":"polite"}));
+  moreResults(true);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function moreResults(first){
+  const box=document.getElementById("results");
+  if(state.shown>=state.ranked.length){ toast("That's the whole shelf. Maybe go outside?"); return; }
+  const batch=state.ranked.slice(state.shown,state.shown+6);
+  batch.forEach((r,k)=>{
+    const n=state.shown+k+1, m=r.m;
+    const rankText = n===1?"#1 · The Oracle insists": n===2?"#2 · Strong runner-up": n===3?"#3 · Trust me on this": n<=6?`#${n} · Solid pick`:`#${n} · Deep cut`;
+    const chips=r.why.slice(0,3).map(w=>el("span",{class:"chip"},w));
+    if(m.lang && state.answers.subs==="either") chips.push(el("span",{class:"chip warn"},`Subtitled (${m.lang})`));
+    if(!m.kid && state.answers.crowd==="date" && m.moods[0]==="scream") chips.push(el("span",{class:"chip warn"},"Bold date choice"));
+    box.append(el("article",{class:"card"+(n===1?" top":"")},
+      poster(m),
+      el("div",{},
+        el("p",{class:"rank"},rankText),
+        el("h3",{},m.title),
+        el("p",{class:"meta"},`${m.year} · ${m.mins} min${m.lang?" · "+m.lang:""}`),
+        el("p",{class:"blurb"},m.blurb),
+        el("div",{class:"chips"},chips))));
+  });
+  state.shown+=batch.length;
+  if(!first) toast(state.shown>12?"Getting into the bargain bin now. Still good though.":"Fresh batch from the back room.");
+}
+
+async function copyList(){
+  const list=state.ranked.slice(0,state.shown).map((r,i)=>`${i+1}. ${r.m.title} (${r.m.year})`).join("\n");
+  const text=`My Popcorn Oracle prescription:\n${list}`;
+  try { await navigator.clipboard.writeText(text); toast("Copied. Go paste it in the group chat."); }
+  catch(e){ toast("Your browser blocked copying. Screenshot it like it's 2012."); }
+}
+function toast(msg){ const t=document.getElementById("toast"); if(t){ t.textContent=msg; } }
+
+document.addEventListener("keydown",e=>{
+  if(state.step<0||state.step>=QUESTIONS.length) return;
+  const n=parseInt(e.key,10); const Q=QUESTIONS[state.step];
+  if(n>=1 && n<=Q.opts.length) pick(Q.id,Q.opts[n-1][0]);
+});
+
+renderIntro();
+</script>
+<section class="ui-guide" id="guide" aria-label="How it works">
+  <h2>How it works</h2>
+  <p style="margin-bottom:14px">Popcorn Oracle is a movie picker styled like a late-night video store. Answer seven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask.</p>
+  <ol><li>Press Start and answer the seven questions. Number keys work too.</li><li>Read your diagnosis and your top six picks, each with a short review and reasons.</li><li>Ask for six more, change your answers, or copy your list to share.</li></ol>
+  <h2>Questions</h2>
+  <details><summary>Where do the posters come from?</summary><p>Posters load from Wikipedia when you’re online. If one can’t be found, the Oracle draws its own poster.</p></details><details><summary>Does it know my streaming services?</summary><p>No. It only recommends films; check your streaming apps for where to watch.</p></details><details><summary>Is anything saved?</summary><p>No. Your answers stay in the page and disappear when you close it.</p></details>
+  <p class="ui-note">Runtimes are approximate. Movie titles and posters belong to their owners.</p>
+</section>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><img src="useful-indeed/logo.svg" alt="useful-indeed logo" width="22" height="22"><span>© <span data-ui-year>2026</span> <b>useful-indeed</b></span></a>
+    <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+    <button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button>
+  </div>
+</footer>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>

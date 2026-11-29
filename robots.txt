@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://popcornoracle.useful-indeed.com/sitemap.xml
