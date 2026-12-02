@@ -568,8 +568,54 @@ renderIntro();
   <h2>How it works</h2>
   <p style="margin-bottom:14px">Popcorn Oracle is a movie picker styled like a late-night video store. Answer seven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask.</p>
   <ol><li>Press Start and answer the seven questions. Number keys work too.</li><li>Read your diagnosis and your top six picks, each with a short review and reasons.</li><li>Ask for six more, change your answers, or copy your list to share.</li></ol>
-  <h2>Questions</h2>
-  <details><summary>Where do the posters come from?</summary><p>Posters load from Wikipedia when you’re online. If one can’t be found, the Oracle draws its own poster.</p></details><details><summary>Does it know my streaming services?</summary><p>No. It only recommends films; check your streaming apps for where to watch.</p></details><details><summary>Is anything saved?</summary><p>No. Your answers stay in the page and disappear when you close it.</p></details>
+  <!--more--><div class="ui-more"><style>.ui-more p{margin:0 0 12px}.ui-more ul{margin:0 0 24px;padding-left:22px;display:grid;gap:6px}.ui-more ol{margin:0 0 24px}.ui-more h2{margin-top:6px}</style><style>
+.vz{margin:6px 0 30px;display:grid;gap:12px}
+.vz-cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.vz-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:14px 12px;text-align:center;background:rgba(127,127,127,.06)}
+.vz-card b{display:block;font-size:14px;margin-top:8px}
+.vz-card small{display:block;opacity:.75;font-size:12.5px;line-height:1.4;margin-top:2px}
+.vz-cap{font-size:13px;opacity:.7;margin:-18px 0 28px!important}
+.vz-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vz-chip{border:1px solid rgba(127,127,127,.45);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;position:relative}
+.vz-arrow{opacity:.5}
+.vz-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;opacity:.85}
+.vz-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.vz *{animation:none!important}}
+</style><h2>How the Oracle chooses</h2>
+<p>The Oracle keeps a shelf of hand-picked films, each tagged with details such as mood, pace, length, era, language, how the story ends and where it takes place. Your seven answers turn into a set of preferences, and every film on the shelf gets a score for how well it matches. Films that clash with a firm answer — a three-hour epic when you have ninety minutes, or subtitles when you said no subtitles — drop to the bottom. The top six become your picks, each with a short review and the reasons it matched, so you can see why it was chosen instead of trusting a mystery algorithm.</p>
+<p>Ask for six more and the Oracle continues down the ranking. Change any answer and the whole shelf is ranked again.</p>
+
+<h2>Picking a movie when you can't decide</h2><style>@keyframes vzGlow{0%,100%{background:transparent}12%,24%{background:rgba(255,196,0,.28)}}
+.vz-flow .vz-chip{animation:vzGlow 6s infinite}</style><div class="vz vz-flow"><span class="vz-chip" style="animation-delay:0.0s">1 · Time</span><span class="vz-arrow">→</span><span class="vz-chip" style="animation-delay:1.5s">2 · Energy</span><span class="vz-arrow">→</span><span class="vz-chip" style="animation-delay:3.0s">3 · Company</span><span class="vz-arrow">→</span><span class="vz-chip" style="animation-delay:4.5s">4 · Mood</span></div><p class="vz-cap">Settle the questions in this order and the choice gets much easier.</p>
+<p>Most "what should we watch" arguments come from people answering different questions at the same time. Settle them in this order and the choice gets much easier:</p>
+<ul>
+<li><b>Time first.</b> Decide how long you actually have. A great three-hour film started at 11 PM is a bad choice.</li>
+<li><b>Energy second.</b> Tired people enjoy comfort films; rested people can handle slow dramas and complicated plots.</li>
+<li><b>Company third.</b> Watching alone, on a date, with family or with friends calls for different films. Something everyone can talk about afterward works well for groups.</li>
+<li><b>Mood last.</b> Only then pick a genre or feeling — funny, tense, emotional, mind-bending.</li>
+</ul>
+
+<h2>Movie night tips</h2>
+<ul>
+<li><b>Give everyone one veto.</b> Each person can reject one pick, no reasons needed. It keeps things fair and fast.</li>
+<li><b>Limit the scrolling.</b> Set a five-minute timer for choosing. Endless browsing on streaming apps is the real movie-night killer.</li>
+<li><b>Try subtitles once.</b> Some of the best films of the last decades are not in English. Subtitles feel natural after ten minutes.</li>
+<li><b>Older isn't worse.</b> Classics from the 1980s and 1990s often move faster and feel lighter than you'd expect.</li>
+<li><b>Save your list.</b> Copy your picks to share with the group chat, so the next movie night starts with a shortlist.</li>
+</ul>
+
+<h2>Matching a movie to your mood</h2><div class="vz vz-cards"><div class="vz-card" style="border-top:5px solid #ffb238"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="none" stroke="#ffb238" stroke-width="3"/><path d="M17 15l9 5-9 5z" fill="#ffb238"/></svg><b>Need a laugh</b><small>comedies, light adventures</small></div><div class="vz-card" style="border-top:5px solid #e0607e"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="none" stroke="#e0607e" stroke-width="3"/><path d="M17 15l9 5-9 5z" fill="#e0607e"/></svg><b>Feel something</b><small>dramas, coming-of-age</small></div><div class="vz-card" style="border-top:5px solid #d94a3a"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="none" stroke="#d94a3a" stroke-width="3"/><path d="M17 15l9 5-9 5z" fill="#d94a3a"/></svg><b>Heart racing</b><small>thrillers, action</small></div><div class="vz-card" style="border-top:5px solid #6a5acd"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="none" stroke="#6a5acd" stroke-width="3"/><path d="M17 15l9 5-9 5z" fill="#6a5acd"/></svg><b>Want to think</b><small>mysteries, mind-benders</small></div><div class="vz-card" style="border-top:5px solid #4caf8a"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="none" stroke="#4caf8a" stroke-width="3"/><path d="M17 15l9 5-9 5z" fill="#4caf8a"/></svg><b>Comfort</b><small>warm, familiar favorites</small></div></div>
+<ul>
+<li><b>Need a laugh:</b> comedies and light adventures with a quick pace and a happy ending.</li>
+<li><b>Want to feel something:</b> character dramas and coming-of-age stories that take their time.</li>
+<li><b>Want your heart racing:</b> thrillers and action films where the tension builds scene by scene.</li>
+<li><b>Want to think:</b> mysteries and mind-benders with twists you'll want to discuss afterward.</li>
+<li><b>Want comfort:</b> familiar, warm films where you already know things will turn out fine.</li>
+</ul>
+<p>The Oracle's mood question works the same way: it doesn't ask for a genre, because the same genre can feel very different. A horror-comedy and a slow-burn horror film are both "horror", but only one is right for a relaxed Friday night.</p>
+<h2>Where to watch</h2>
+<p>The Oracle recommends films, not services. Streaming catalogs change by country and by month, so search the title in your streaming apps or a "where to watch" site after you choose. Many older films can also be rented for a small fee.</p></div><!--/more--><h2>Questions</h2>
+  <details><summary>Where do the posters come from?</summary><p>Posters load from Wikipedia when you’re online. If one can’t be found, the Oracle draws its own poster.</p></details><details><summary>Does it know my streaming services?</summary><p>No. It only recommends films; check your streaming apps for where to watch.</p></details><details><summary>Is anything saved?</summary><p>No. Your answers stay in the page and disappear when you close it.</p></details><!--morefaq--><details><summary>What kind of movies are on the shelf?</summary><p>A hand-picked collection across many moods, eras and countries, from crowd-pleasers to hidden gems. Every film has its own short review.</p></details><details><summary>How are the picks ranked?</summary><p>Every film gets a score for how well it matches your seven answers. The best six are shown first; ask for six more to go deeper into the list.</p></details><details><summary>Can I use it for a group?</summary><p>Yes. Answer for the group: pick the time everyone has and the mood most people want. Choosing &#x27;with friends&#x27; or &#x27;with family&#x27; also changes the ranking.</p></details><details><summary>Does it include TV series?</summary><p>No. The Oracle only recommends films, so you can finish what you start in one sitting.</p></details><details><summary>Can I share my list?</summary><p>Yes. Use Copy list to put your picks on the clipboard and paste them into a chat.</p></details><!--/morefaq-->
   <p class="ui-note">Runtimes are approximate. Movie titles and posters belong to their owners.</p>
 </section>
 <footer class="ui-foot">
