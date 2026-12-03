@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Popcorn Oracle – What Movie Should I Watch Tonight?</title>
-<meta name="description" content="Answer seven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
+<meta name="description" content="Answer eleven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
 <link rel="canonical" href="https://popcornoracle.useful-indeed.com/">
 <meta property="og:site_name" content="useful-indeed">
 <meta property="og:title" content="Popcorn Oracle – What Movie Should I Watch Tonight?">
-<meta property="og:description" content="Answer seven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
+<meta property="og:description" content="Answer eleven quick questions about your mood, company and time, and the Popcorn Oracle picks six movies for tonight, with reasons. Free, no sign-up.">
 <meta property="og:url" content="https://popcornoracle.useful-indeed.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://popcornoracle.useful-indeed.com/og.png">
@@ -166,6 +166,12 @@ canvas.poster, img.poster { width: 100%; aspect-ratio: 2 / 3; display: block; bo
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+.watch{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wbtn{font:700 12px/1 var(--font-mono,monospace);text-decoration:none;padding:8px 10px;border-radius:8px;border:1.5px solid currentColor;color:inherit;opacity:.9}
+.wbtn.primary{background:#e8453c;border-color:#e8453c;color:#fff;opacity:1}
+.wbtn:hover,.wbtn:focus-visible{opacity:1;transform:translateY(-1px)}
+.poster.skel{aspect-ratio:2/3;background:linear-gradient(100deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 70%) 0 0/300% 100%;animation:skel 1.2s linear infinite;border-radius:6px}
+@keyframes skel{to{background-position:-300% 0}}
 </style>
 <style>
 .ui-guide{position:relative;z-index:2;max-width:1080px;margin:40px auto 0;padding:32px;background:#24101a;border:1px solid #3a1022;border-radius:18px;box-sizing:border-box;color:#f7ead2;font-family:'Work Sans',sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text;text-align:left}
@@ -296,6 +302,26 @@ const QUESTIONS = [
     ["bitter","Bittersweet","Hurt me a little, but gently"],
     ["devastate","Absolutely wreck me","I'm emotionally prepared. Mostly."],
     ["confuse","Confusingly","I want to argue about it online"] ]},
+  { id:"vibe2", clerk:"Every good plan has a backup. Even this one.", q:"Pick a backup vibe, in case the first one fails.", opts:[
+    ["laugh","A laugh","Something to break the tension"],
+    ["cry","A good cry","Tissues on standby"],
+    ["think","Something to chew on","Ideas I'll think about in the shower"],
+    ["thrill","Some adrenaline","At least one chase scene"],
+    ["swoon","Some romance","Hand-holding is the minimum"],
+    ["none","No backup","Commit to the bit"] ]},
+  { id:"scare", clerk:"Be honest. I've seen grown adults hide behind a pillow.", q:"How much tension can you handle tonight?", opts:[
+    ["low","Keep it gentle","No jump scares, no gore, no stress"],
+    ["some","A little is fine","Suspense yes, nightmares no"],
+    ["high","Bring it on","I sleep like a baby after horror"] ]},
+  { id:"snack", clerk:"This one's important. For science.", q:"What's the snack situation?", opts:[
+    ["popcorn","Buttered popcorn","The classic, for a classic night"],
+    ["sweet","Ice cream or chocolate","Comfort food for comfort viewing"],
+    ["chips","Chips and soda","Crunchy snacks, loud reactions"],
+    ["tea","Tea or coffee","Sipping slowly, paying attention"] ]},
+  { id:"energy", clerk:"Look me in the eyes. Are you actually awake?", q:"How awake are you right now?", opts:[
+    ["sleepy","Half asleep","Might doze off in the second act"],
+    ["normal","Normal","Functioning human"],
+    ["wired","Wide awake","Ready to catch every detail"] ]},
   { id:"setting", clerk:"Last one. Then I go into the back room and consult the spirits.", q:"Where should it take you?", opts:[
     ["beyond","Somewhere that doesn't exist","Space, dreams, other worlds"],
     ["real","Somewhere real-ish","People, places, feelings"],
@@ -308,6 +334,7 @@ const ENDING_NAMES = { happy:"with a soft heart", bitter:"who likes it bitterswe
 const CROWD_TEXT = { solo:"alone", date:"on a date", friends:"with the barkada", family:"with the whole family" };
 const TIME_TEXT = { short:"in under 100 minutes", mid:"in about two hours", long:"for as long as it takes" };
 const ENDING_TEXT = { happy:"ending happy", bitter:"ending bittersweet", devastate:"ending in ruins", confuse:"ending in a group-chat argument" };
+const SHELF_UPDATED = "December 2026"; // change this when you add films to RAW
 const MOOD_VERB = { laugh:"laugh", cry:"cry", scream:"scream", think:"think", thrill:"sweat", swoon:"swoon" };
 
 let state = { step:-1, answers:{}, ranked:[], shown:0 };
@@ -413,16 +440,24 @@ function findPoster(m) {
   }).catch(()=>null);
   return POSTER_CACHE[m.title];
 }
-function poster(m) {
-  const c=el("canvas",{class:"poster", role:"img", "aria-label":`Generated poster for ${m.title}`});
+const IMG_CACHE = {};
+function preloadPoster(m, ms=3500) {
+  if (!IMG_CACHE[m.title]) IMG_CACHE[m.title] = findPoster(m).then(src => !src ? null : new Promise(res => {
+    const img = new Image(); img.onload = () => res(src); img.onerror = () => res(null); img.src = src; }));
+  return Promise.race([IMG_CACHE[m.title], new Promise(r => setTimeout(() => r(undefined), ms))]);
+}
+function poster(m, src) {
+  if (src) { const img = new Image(); img.className = "poster"; img.alt = `Poster for ${m.title}`; img.src = src; return img; }
+  const c=el("canvas",{class:"poster", role:"img", "aria-label":`Poster artwork for ${m.title}`});
   document.fonts.ready.then(()=>drawPoster(c,m));
-  findPoster(m).then(src=>{
-    if(!src) return;
-    const img=new Image(); img.className="poster"; img.alt=`Poster for ${m.title}`;
-    img.onload=()=>{ if(c.isConnected) c.replaceWith(img); };
-    img.src=src;
-  });
   return c;
+}
+function linksFor(m){
+  const q = encodeURIComponent(m.title), qy = encodeURIComponent(`${m.title} ${m.year}`);
+  return el("div",{class:"watch"},
+    el("a",{class:"wbtn primary",href:`https://www.justwatch.com/ph/search?q=${q}`,target:"_blank",rel:"noopener"},"Where to stream"),
+    el("a",{class:"wbtn",href:`https://www.imdb.com/find/?q=${qy}`,target:"_blank",rel:"noopener"},"IMDb rating"),
+    el("a",{class:"wbtn",href:`https://www.rottentomatoes.com/search?search=${q}`,target:"_blank",rel:"noopener"},"Rotten Tomatoes"));
 }
 
 // ---------- Scoring ----------
@@ -449,6 +484,15 @@ function score(m, a) {
   else if((a.ending==="bitter"&&m.ending==="devastate")||(a.ending==="devastate"&&m.ending==="bitter")) s+=1;
 
   if(a.setting!=="any" && m.setting===a.setting) s+=2;
+  if(a.vibe2 && a.vibe2!=="none" && a.vibe2!==a.mood && m.moods.includes(a.vibe2)){ s+=3; why.push(`Plus some ${MOOD_VERB[a.vibe2]}ing`); }
+  const tense = m.moods.includes("scream") || m.moods[0]==="thrill";
+  if(a.scare==="low"){ if(m.moods.includes("scream")) s-=8; else if(m.moods[0]==="thrill") s-=2; if(m.ending==="devastate") s-=1; if(!tense) why.push("Low stress"); }
+  if(a.scare==="high" && tense){ s+=2; why.push("Bring a pillow"); }
+  const SN = {popcorn:["thrill","laugh"], sweet:["swoon","cry"], chips:["laugh","scream"], tea:["think"]}[a.snack] || [];
+  if(SN.some(t=>m.moods.includes(t))) s+=1;
+  if(a.snack==="tea" && m.year<1990) s+=1;
+  if(a.energy==="sleepy"){ if(m.mins<=110) s+=2; if(m.moods[0]==="think"||m.ending==="confuse") s-=2; }
+  if(a.energy==="wired"){ if(m.moods.includes("think")||m.ending==="confuse"){ s+=2; why.push("Rewards your attention"); } }
   s += Math.random()*0.6;
   return { m, s, why };
 }
@@ -462,17 +506,18 @@ function renderIntro() {
     el("p",{class:"clerk"}, el("b",{},"Night-shift clerk: "), "Oh good, another person who's been scrolling for 45 minutes."),
     el("h2",{class:"q",id:"introq"},"Tell me how you're feeling. I'll tell you what to watch."),
     el("ul",{class:"rules"},
-      el("li",{},"Seven quick questions, no wrong answers (some answers are a little wrong)."),
-      el("li",{},"You get six picks from a shelf of 62 films, with reasons."),
+      el("li",{},`${QUESTIONS.length} quick questions, no wrong answers (some answers are a little wrong).`),
+      el("li",{},`You get six picks from a shelf of ${MOVIES.length} films, with reasons.`),
       el("li",{},"Don't like them? Ask for more. I have no feelings. I work nights.")),
     el("div",{class:"intro-row"},
       el("button",{class:"big-btn",id:"start",onclick:()=>{ state.step=0; renderQ(); }},"Start the interrogation"),
-      el("p",{style:"font-size:14px;color:#7a3a4a;font-family:var(--font-mono)"},"Tip: number keys work too."))
+      el("p",{style:"font-size:14px;color:#7a3a4a;font-family:var(--font-mono)"},`Tip: number keys work too. Shelf updated as of ${SHELF_UPDATED}.`))
   );
   const picks=[...MOVIES].sort(()=>Math.random()-.5).slice(0,6);
   const strip=el("section",{class:"now-showing"},
     el("p",{class:"label"},"Now showing on the back wall"),
-    el("div",{class:"strip"}, picks.map(m=>el("figure",{}, poster(m), el("figcaption",{}, m.title))))
+    el("div",{class:"strip"}, picks.map(m=>{ const f=el("figure",{}, el("div",{class:"poster skel"}), el("figcaption",{}, m.title));
+      preloadPoster(m,2500).then(src=>{ const sk=f.querySelector(".skel"); if(sk) sk.replaceWith(poster(m,src)); }); return f; }))
   );
   app.append(t, strip);
 }
@@ -525,10 +570,14 @@ function renderResults(){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function moreResults(first){
+async function moreResults(first){
   const box=document.getElementById("results");
   if(state.shown>=state.ranked.length){ toast("That's the whole shelf. Maybe go outside?"); return; }
+  if(state.busy) return; state.busy=true;
   const batch=state.ranked.slice(state.shown,state.shown+6);
+  if(!first) toast("Pulling the next batch from the back room…");
+  const srcs=await Promise.all(batch.map(r=>preloadPoster(r.m)));
+  state.busy=false;
   batch.forEach((r,k)=>{
     const n=state.shown+k+1, m=r.m;
     const rankText = n===1?"#1 · The Oracle insists": n===2?"#2 · Strong runner-up": n===3?"#3 · Trust me on this": n<=6?`#${n} · Solid pick`:`#${n} · Deep cut`;
@@ -536,15 +585,17 @@ function moreResults(first){
     if(m.lang && state.answers.subs==="either") chips.push(el("span",{class:"chip warn"},`Subtitled (${m.lang})`));
     if(!m.kid && state.answers.crowd==="date" && m.moods[0]==="scream") chips.push(el("span",{class:"chip warn"},"Bold date choice"));
     box.append(el("article",{class:"card"+(n===1?" top":"")},
-      poster(m),
+      poster(m,srcs[k]),
       el("div",{},
         el("p",{class:"rank"},rankText),
         el("h3",{},m.title),
         el("p",{class:"meta"},`${m.year} · ${m.mins} min${m.lang?" · "+m.lang:""}`),
         el("p",{class:"blurb"},m.blurb),
-        el("div",{class:"chips"},chips))));
+        el("div",{class:"chips"},chips),
+        linksFor(m))));
   });
   state.shown+=batch.length;
+  state.ranked.slice(state.shown,state.shown+6).forEach(r=>preloadPoster(r.m,15000));
   if(!first) toast(state.shown>12?"Getting into the bargain bin now. Still good though.":"Fresh batch from the back room.");
 }
 
@@ -566,8 +617,8 @@ renderIntro();
 </script>
 <section class="ui-guide" id="guide" aria-label="How it works">
   <h2>How it works</h2>
-  <p style="margin-bottom:14px">Popcorn Oracle is a movie picker styled like a late-night video store. Answer seven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask.</p>
-  <ol><li>Press Start and answer the seven questions. Number keys work too.</li><li>Read your diagnosis and your top six picks, each with a short review and reasons.</li><li>Ask for six more, change your answers, or copy your list to share.</li></ol>
+  <p style="margin-bottom:14px">Popcorn Oracle is a movie picker styled like a late-night video store. Answer eleven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask.</p>
+  <ol><li>Press Start and answer the eleven questions. Number keys work too.</li><li>Read your diagnosis and your top six picks, each with a short review and reasons.</li><li>Ask for six more, change your answers, or copy your list to share.</li></ol>
   <!--more--><div class="ui-more"><style>.ui-more p{margin:0 0 12px}.ui-more ul{margin:0 0 24px;padding-left:22px;display:grid;gap:6px}.ui-more ol{margin:0 0 24px}.ui-more h2{margin-top:6px}</style><style>
 .vz{margin:6px 0 30px;display:grid;gap:12px}
 .vz-cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
@@ -582,7 +633,7 @@ renderIntro();
 .vz-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (prefers-reduced-motion:reduce){.vz *{animation:none!important}}
 </style><h2>How the Oracle chooses</h2>
-<p>The Oracle keeps a shelf of hand-picked films, each tagged with details such as mood, pace, length, era, language, how the story ends and where it takes place. Your seven answers turn into a set of preferences, and every film on the shelf gets a score for how well it matches. Films that clash with a firm answer — a three-hour epic when you have ninety minutes, or subtitles when you said no subtitles — drop to the bottom. The top six become your picks, each with a short review and the reasons it matched, so you can see why it was chosen instead of trusting a mystery algorithm.</p>
+<p>The Oracle keeps a shelf of hand-picked films, each tagged with details such as mood, pace, length, era, language, how the story ends and where it takes place. Your eleven answers turn into a set of preferences, and every film on the shelf gets a score for how well it matches. Films that clash with a firm answer — a three-hour epic when you have ninety minutes, or subtitles when you said no subtitles — drop to the bottom. The top six become your picks, each with a short review and the reasons it matched, so you can see why it was chosen instead of trusting a mystery algorithm.</p>
 <p>Ask for six more and the Oracle continues down the ranking. Change any answer and the whole shelf is ranked again.</p>
 
 <h2>Picking a movie when you can't decide</h2><style>@keyframes vzGlow{0%,100%{background:transparent}12%,24%{background:rgba(255,196,0,.28)}}
@@ -615,7 +666,7 @@ renderIntro();
 <p>The Oracle's mood question works the same way: it doesn't ask for a genre, because the same genre can feel very different. A horror-comedy and a slow-burn horror film are both "horror", but only one is right for a relaxed Friday night.</p>
 <h2>Where to watch</h2>
 <p>The Oracle recommends films, not services. Streaming catalogs change by country and by month, so search the title in your streaming apps or a "where to watch" site after you choose. Many older films can also be rented for a small fee.</p></div><!--/more--><h2>Questions</h2>
-  <details><summary>Where do the posters come from?</summary><p>Posters load from Wikipedia when you’re online. If one can’t be found, the Oracle draws its own poster.</p></details><details><summary>Does it know my streaming services?</summary><p>No. It only recommends films; check your streaming apps for where to watch.</p></details><details><summary>Is anything saved?</summary><p>No. Your answers stay in the page and disappear when you close it.</p></details><!--morefaq--><details><summary>What kind of movies are on the shelf?</summary><p>A hand-picked collection across many moods, eras and countries, from crowd-pleasers to hidden gems. Every film has its own short review.</p></details><details><summary>How are the picks ranked?</summary><p>Every film gets a score for how well it matches your seven answers. The best six are shown first; ask for six more to go deeper into the list.</p></details><details><summary>Can I use it for a group?</summary><p>Yes. Answer for the group: pick the time everyone has and the mood most people want. Choosing &#x27;with friends&#x27; or &#x27;with family&#x27; also changes the ranking.</p></details><details><summary>Does it include TV series?</summary><p>No. The Oracle only recommends films, so you can finish what you start in one sitting.</p></details><details><summary>Can I share my list?</summary><p>Yes. Use Copy list to put your picks on the clipboard and paste them into a chat.</p></details><!--/morefaq-->
+  <details><summary>Where do the posters come from?</summary><p>Posters load from Wikipedia when you’re online. If one can’t be found, the Oracle draws its own poster.</p></details><details><summary>Does it know my streaming services?</summary><p>No. It only recommends films; check your streaming apps for where to watch.</p></details><details><summary>Is anything saved?</summary><p>No. Your answers stay in the page and disappear when you close it.</p></details><!--morefaq--><details><summary>What kind of movies are on the shelf?</summary><p>A hand-picked collection across many moods, eras and countries, from crowd-pleasers to hidden gems. Every film has its own short review.</p></details><details><summary>How are the picks ranked?</summary><p>Every film gets a score for how well it matches your eleven answers. The best six are shown first; ask for six more to go deeper into the list.</p></details><details><summary>Can I use it for a group?</summary><p>Yes. Answer for the group: pick the time everyone has and the mood most people want. Choosing &#x27;with friends&#x27; or &#x27;with family&#x27; also changes the ranking.</p></details><details><summary>Does it include TV series?</summary><p>No. The Oracle only recommends films, so you can finish what you start in one sitting.</p></details><details><summary>Can I share my list?</summary><p>Yes. Use Copy list to put your picks on the clipboard and paste them into a chat.</p></details><!--/morefaq-->
   <p class="ui-note">Runtimes are approximate. Movie titles and posters belong to their owners.</p>
 </section>
 <footer class="ui-foot">
