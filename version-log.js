@@ -4,6 +4,16 @@ window.USEFUL_VERSION_LOG = {
   "app": "Popcorn Oracle",
   "entries": [
     {
+      "version": "1.1",
+      "date": "2026-12-04",
+      "notes": [
+        "An illustrated guide on the page: how it works, tips and common questions",
+        "11 questions instead of 7 for better picks",
+        "Posters no longer flicker",
+        "A where-to-stream link under each pick"
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-29",
       "notes": [
