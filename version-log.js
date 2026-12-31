@@ -4,6 +4,15 @@ window.USEFUL_VERSION_LOG = {
   "app": "Popcorn Oracle",
   "entries": [
     {
+      "version": "1.2",
+      "date": "2026-12-31",
+      "notes": [
+        "Browse the whole shelf with filters for mood, language, decade and length",
+        "Your own list of films to watch and films you have seen",
+        "Movie night knockout: eight films go in, one comes out"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-04",
       "notes": [

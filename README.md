@@ -4,7 +4,7 @@ Tell it how you feel. It tells you what to watch.
 
 **Live:** https://popcornoracle.useful-indeed.com
 
-Popcorn Oracle is a movie picker styled like a late-night video store. Answer eleven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask.
+Popcorn Oracle is a movie picker styled like a late-night video store. Answer eleven quick questions about your mood, who you’re watching with, how much time you have, subtitles, era, ending and setting. The Oracle ranks its shelf of hand-picked films and gives you six picks with reasons, and more if you ask. You can also browse the shelf with filters, keep a list of films to watch, and let a group vote in a knockout.
 
 ## How to use
 
@@ -14,7 +14,7 @@ Popcorn Oracle is a movie picker styled like a late-night video store. Answer el
 
 ## Privacy
 
-Everything runs in your browser. Nothing is stored. Movie posters are loaded from Wikipedia.
+Everything runs in your browser. Your film list and the films you marked as seen are kept in this browser (local storage). Movie posters are loaded from Wikipedia.
 
 Part of [useful-indeed](https://useful-indeed.com) — a growing shelf of small, free web tools.
 
